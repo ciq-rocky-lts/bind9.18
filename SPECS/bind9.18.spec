@@ -77,7 +77,7 @@ License:  MPL-2.0 AND ISC AND MIT AND BSD-3-Clause AND BSD-2-Clause
 # ./lib/isc/tm.c BSD-2-clause and/or MPL-2.0
 # ./lib/isccfg/parser.c BSD-2-clause and/or MPL-2.0
 Version:  9.18.29
-Release:  4.1%{?dist}
+Release:  4.2%{?dist}
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -140,6 +140,12 @@ Patch37: bind9.18-9.18.29-CVE-2026-19667_p2.patch
 Patch38: bind9.18-9.18.29-CVE-2026-19666_p1.patch
 # CVE-2026-19666 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/r9/SOURCES/bind-9.18-CVE-2026-19666.patch (hunk context and line numbers regenerated for the 9.18.29 baseline; the added fix line is byte-for-byte the distro patch)
 Patch39: bind9.18-9.18.29-CVE-2026-19666_p2.patch
+# CVE-2026-3039 - verbatim from Red Hat RHEL 9 (Patch230 in Rocky Linux import bind9.18-9.18.29-14.el9_8.2): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/1a73de66ae925835ddc3247d357f84e27286f0b4/SOURCES/bind-9.18-CVE-2026-3039.patch
+Patch40: bind-9.18-CVE-2026-3039.patch
+# CVE-2026-5946 - verbatim from Red Hat RHEL 9 (Patch231 in Rocky Linux import bind9.18-9.18.29-14.el9_8.2): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/1a73de66ae925835ddc3247d357f84e27286f0b4/SOURCES/bind-9.18-CVE-2026-5946.patch
+Patch41: bind-9.18-CVE-2026-5946.patch
+# CVE-2026-5950 - adapted from Red Hat RHEL 9 (Patch245 in Rocky Linux import bind9.18-9.18.29-28.el9_9): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/bb108a471cc2106ae65c8ecd81d50369bce36258/SOURCES/bind-9.18-CVE-2026-5950.patch (first hunk's context refreshed for the 9.18.29 resolver.c includes; code unchanged)
+Patch42: bind-9.18-CVE-2026-5950.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -987,6 +993,11 @@ fi;
 %endif
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.18.29-4.2
+- Fix GSS-API context leaks in TKEY processing (CVE-2026-3039)
+- Fix handling of DNS classes other than IN (CVE-2026-5946)
+- Count BADCOOKIE resends against the query limits (CVE-2026-5950)
+
 * Wed Nov 11 2026 pmp <packager@ciq.com> - 32:9.18.29-4.1
 - Fix CVE-2026-80274
 - Fix CVE-2026-19667
