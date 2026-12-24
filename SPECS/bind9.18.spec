@@ -77,7 +77,7 @@ License:  MPL-2.0 AND ISC AND MIT AND BSD-3-Clause AND BSD-2-Clause
 # ./lib/isc/tm.c BSD-2-clause and/or MPL-2.0
 # ./lib/isccfg/parser.c BSD-2-clause and/or MPL-2.0
 Version:  9.18.29
-Release:  4.2%{?dist}
+Release: 4.3%{?dist}
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -146,6 +146,71 @@ Patch40: bind-9.18-CVE-2026-3039.patch
 Patch41: bind-9.18-CVE-2026-5946.patch
 # CVE-2026-5950 - adapted from Red Hat RHEL 9 (Patch245 in Rocky Linux import bind9.18-9.18.29-28.el9_9): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/bb108a471cc2106ae65c8ecd81d50369bce36258/SOURCES/bind-9.18-CVE-2026-5950.patch (first hunk's context refreshed for the 9.18.29 resolver.c includes; code unchanged)
 Patch42: bind-9.18-CVE-2026-5950.patch
+# CVE-2025-8677 - verbatim from Red Hat RHEL 9 (Patch223 in Rocky Linux import bind9.18-9.18.29-4.el9_6.2): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/42d8fdcfbd7a9bd10967ed43f0c7ec158e401815/SOURCES/bind-9.18-CVE-2025-8677.patch (unchanged through 29.el9_9.1)
+Patch43: bind-9.18-CVE-2025-8677.patch
+# CVE-2025-40778 - verbatim from Red Hat RHEL 9 (Patch224 in Rocky Linux import bind9.18-9.18.29-4.el9_6.2): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/42d8fdcfbd7a9bd10967ed43f0c7ec158e401815/SOURCES/bind-9.18-CVE-2025-40778.patch (unchanged through 29.el9_9.1)
+Patch44: bind-9.18-CVE-2025-40778.patch
+# CVE-2025-40780 - ISC 8330b49fb9 (bind-9.18 branch, "Use cryptographically-secure pseudo-random generator everywhere"), adapted: random.c context lines in 9.18.29's 'return (x);' style, code unchanged. https://gitlab.isc.org/isc-projects/bind9/-/commit/8330b49fb90bfeae14b47b7983e9459cc2bbaffe (Red Hat's RHEL 9 bind9.18 bind-9.18-CVE-2025-40780.patch, used before, lacks the random.c change)
+Patch45: bind-9.18-CVE-2025-40780-isc.patch
+# CVE-2025-8677 regression fix (dual-signing) - verbatim from Red Hat RHEL 9 (Patch226 in Rocky Linux import bind9.18-9.18.29-4.el9_6.2): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/42d8fdcfbd7a9bd10967ed43f0c7ec158e401815/SOURCES/bind-9.20-CVE-2025-8677-dual-signing.patch (unchanged through 29.el9_9.1)
+Patch46: bind-9.20-CVE-2025-8677-dual-signing.patch
+# CVE-2025-8677 regression fix test (dual-signing) - verbatim from Red Hat RHEL 9 (Patch227 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.20-CVE-2025-8677-dual-signing-test.patch (the later version of the 4.el9_6.2 file)
+Patch47: bind-9.20-CVE-2025-8677-dual-signing-test.patch
+# CVE-2026-1519 - verbatim from Red Hat RHEL 9 (Patch228 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-1519.patch
+Patch48: bind-9.18-CVE-2026-1519.patch
+# CVE-2026-1519 test - verbatim from Red Hat RHEL 9 (Patch229 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-1519-test.patch
+Patch49: bind-9.18-CVE-2026-1519-test.patch
+# CVE-2026-13204 - adapted from Red Hat RHEL 9 (Patch232 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-13204.patch (lib/dns/rdatalist.c hunks dropped, because Patch35 already replaced that function with the CVE-2026-80274 fix and the result matches Red Hat's; resolver.c hunk context refreshed for Patch35's noqnametype argument; code otherwise unchanged)
+Patch50: bind-9.18-CVE-2026-13204.patch
+# CVE-2026-11331 - verbatim from Red Hat RHEL 9 (Patch233 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-11331.patch
+Patch51: bind-9.18-CVE-2026-11331.patch
+# CVE-2026-11721 - verbatim from Red Hat RHEL 9 (Patch234 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-11721.patch
+Patch52: bind-9.18-CVE-2026-11721.patch
+# CVE-2026-11622 - verbatim from Red Hat RHEL 9 (Patch235 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-11622.patch
+Patch53: bind-9.18-CVE-2026-11622.patch
+# CVE-2026-13321 - adapted from Red Hat RHEL 9 (Patch236 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-13321.patch (include hunk's trailing context refreshed for Patch42's CHECK() macro; code unchanged)
+Patch54: bind-9.18-CVE-2026-13321.patch
+# CVE-2026-10723 - verbatim from Red Hat RHEL 9 (Patch237 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-10723.patch
+Patch55: bind-9.18-CVE-2026-10723.patch
+# CVE-2026-3592 - verbatim from Red Hat RHEL 9 (Patch246 in Rocky Linux import bind9.18-9.18.29-29.el9_9.1): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/3f70740c9409dad00cdb0fde213f9372bed6ed8f/SOURCES/bind-9.18-CVE-2026-3592.patch
+Patch56: bind-9.18-CVE-2026-3592.patch
+# CVE-2026-81563 - verbatim from Red Hat RHEL 9 (Patch245 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-81563.patch
+Patch57: bind-9.18-CVE-2026-81563.patch
+# CVE-2026-81736 - verbatim from Red Hat RHEL 9 (Patch249 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-81736.patch
+Patch58: bind-9.18-CVE-2026-81736.patch
+# CVE-2026-19662 - verbatim from Red Hat RHEL 9 (Patch250 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-19662.patch
+Patch59: bind-9.18-CVE-2026-19662.patch
+# CVE-2026-19662 test - verbatim from Red Hat RHEL 9 (Patch251 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-19662-test.patch
+Patch60: bind-9.18-CVE-2026-19662-test.patch
+# CVE-2026-94300 - verbatim from Red Hat RHEL 9 (Patch252 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-94300.patch
+Patch61: bind-9.18-CVE-2026-94300.patch
+# CVE-2026-94300 test fix - verbatim from Red Hat RHEL 9 (Patch253 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-d-CVE-2026-94300-testfix.patch
+Patch62: bind-9.18-d-CVE-2026-94300-testfix.patch
+# CVE-2026-97313 - verbatim from Red Hat RHEL 9 (Patch254 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-97313.patch
+Patch63: bind-9.18-CVE-2026-97313.patch
+# CVE-2026-97313 test - verbatim from Red Hat RHEL 9 (Patch255 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-97313-test.patch
+Patch64: bind-9.18-CVE-2026-97313-test.patch
+# CVE-2026-96888 - verbatim from Red Hat RHEL 9 (Patch256 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-96888.patch (not the 29.el9_9.1 file, which carries context from Red Hat's stale-CNAME backport)
+Patch65: bind-9.18-CVE-2026-96888.patch
+# CVE-2026-19630 - verbatim from Red Hat RHEL 9 (Patch257 in Rocky Linux import bind9.18-9.18.29-14.el9_8.12): https://git.rockylinux.org/staging/rpms/bind9.18/-/raw/7caa4050dd6df8a9ab824c33c399d7935ebc3bbc/SOURCES/bind-9.18-CVE-2026-19630.patch
+Patch66: bind-9.18-CVE-2026-19630.patch
+# CVE-2026-10822 - verbatim from CIQ lts-10.2 bind Patch260 (CIQ port; its lib/dns/name.c and dnstap-read.c changes are identical to ISC BIND 9.18 branch commit c5d2fc706ca3635d9928c1cc68db73bffb35d772; system test omitted): https://github.com/isc-projects/bind9/commit/c5d2fc706ca3635d9928c1cc68db73bffb35d772
+Patch67: bind-9.18-CVE-2026-10822.patch
+# CVE-2026-75029 - verbatim from CIQ lts-10.2 bind Patch261 (CIQ port; its lib/dns/message.c changes are identical to ISC BIND 9.18 branch commit e3eeb6d9846b27758e076955b8310856b8d5d515; it also enables the parse_duplicate_singleton test that Red Hat had disabled): https://github.com/isc-projects/bind9/commit/e3eeb6d9846b27758e076955b8310856b8d5d515
+Patch68: bind-9.18-CVE-2026-75029.patch
+# CVE-2026-19033 - ISC 5330f5ffbd864ff283c68116fdde59e2ae97bdaf and d14ad4aac0dd6eacc97c619ef57e49e0fa11b36e (BIND 9.18 branch), as in CIQ lts-10.2 bind Patch262, verbatim: https://github.com/isc-projects/bind9/commit/5330f5ffbd864ff283c68116fdde59e2ae97bdaf
+Patch69: bind-9.18-CVE-2026-19033.patch
+# CVE-2026-19941 - ISC d9ae565b8aa553ccf025cb8fef842b2f5ad2f2e2 and 66f9564ee1c2c22530f53104180aaa8d11bcc222 (BIND 9.18 branch), as in CIQ lts-10.2 bind Patch263, adapted (four context/removed lines use 9.18.29's "return (x);" style; code unchanged): https://github.com/isc-projects/bind9/commit/d9ae565b8aa553ccf025cb8fef842b2f5ad2f2e2
+Patch70: bind-9.18-CVE-2026-19941.patch
+# CVE-2026-78301 - ISC a638cd47dc2b66e98cd912eb6fe090c6a72b14f6 and 9b747c0e1c82fe8ecfc07ea4aa3ff8c6f1e43842 (BIND 9.18 branch; unit test included, system test omitted), as in CIQ lts-10.2 bind Patch264, adapted (two context lines use 9.18.29's "return (result);" style; code unchanged): https://github.com/isc-projects/bind9/commit/a638cd47dc2b66e98cd912eb6fe090c6a72b14f6
+Patch71: bind-9.18-CVE-2026-78301.patch
+# CVE-2026-3039 follow-up (CIQ): keep DNS_R_CONTINUE in dst_gssapi_initctx() after copying the
+# initiator output token; ISC's fix (all branches) and Red Hat's backport lose it (to be reported upstream)
+Patch72: bind-9.18-gssapi-initctx-continue.patch
+# CVE-2026-19662 follow-up (CIQ): rdataset_getclosest() takes header references like rdataset_getnoqname(),
+# completing Patch59 (closest-encloser proof views are reachable in 9.18); unit test included; as CIQ bind 9.16's
+# bind-9.16-CVE-2026-19662-closest.patch
+Patch73: bind-9.18-CVE-2026-19662-closest.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -993,6 +1058,33 @@ fi;
 %endif
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.18.29-4.3
+- Refuse malformed DNSKEY records; fix the dual-signing regression (CVE-2025-8677)
+- Address various spoofing attacks (CVE-2025-40778)
+- Prevent cache poisoning due to weak PRNG (CVE-2025-40780)
+- Prevent DoS via a crafted DNSSEC-validated zone (CVE-2026-1519)
+- Fix assertion crash via unsigned NSEC/NSEC3 (CVE-2026-13204)
+- Fix RPZ wildcard expansion self-referential CNAME (CVE-2026-11331)
+- Reject invalid signed wildcard records (CVE-2026-11721)
+- Fix cache exhaustion via dns_slabheaders (CVE-2026-11622)
+- Reject out-of-zone NSEC next owner names (CVE-2026-13321)
+- Fix NSEC3 signer validation (CVE-2026-10723)
+- Limit overlapping addresses resolver usage (CVE-2026-3592)
+- Prevent memory leak on following HTTPS/SVCB RR (CVE-2026-81563)
+- Set limit to following HTTPS/SVCB aliases (CVE-2026-81736)
+- Fix NOQNAME proof use-after-free in the resolver (CVE-2026-19662)
+- Take owner references for closest-encloser proof views (CVE-2026-19662)
+- Prevent code execution via GSS-TSIG UDP message replay (CVE-2026-94300)
+- Fix assertion failure in RPZ query processing (CVE-2026-97313)
+- Fix assertion failure during redirect processing (CVE-2026-96888)
+- Prevent unbounded processing of crafted DNS messages (CVE-2026-19630)
+- Honour the record boundary when reading names from the wire (CVE-2026-10822)
+- Discard repeated SOA, CNAME and DNAME records in messages (CVE-2026-75029)
+- Require a TSIG on every message of incoming zone transfers (CVE-2026-19033)
+- Reject NSEC wildcard proofs signed by a different zone (CVE-2026-19941)
+- Ignore zone database nodes above or outside the zone origin (CVE-2026-78301)
+- Keep the GSS-API client's continuation result in TKEY negotiation
+
 * Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.18.29-4.2
 - Fix GSS-API context leaks in TKEY processing (CVE-2026-3039)
 - Fix handling of DNS classes other than IN (CVE-2026-5946)

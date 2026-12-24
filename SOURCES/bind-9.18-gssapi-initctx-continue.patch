@@ -1,0 +1,32 @@
+From: Jeff Uphoff <juphoff@ciq.com>
+Subject: [PATCH] gssapictx: keep DNS_R_CONTINUE after copying the initiator token
+
+The CVE-2026-3039 fix ("Fix output token and GSS context leaks in
+TKEY/GSS-API error paths") sets result from the GSS status in
+dst_gssapi_initctx() before RETERR(isc_buffer_copyregion(...)), which
+assigns the copy's ISC_R_SUCCESS back to result.  GSS_S_CONTINUE_NEEDED
+with a nonempty output token is then reported as ISC_R_SUCCESS, and
+dns_tkey_gssnegotiate() treats an unfinished negotiation as complete
+instead of sending the next token.
+
+Restore the negotiation state after a successful copy; copy failures
+still return their error.  The same code is on ISC's bind-9.16,
+bind-9.18, bind-9.20 and main branches and in Red Hat's backports.
+
+---
+--- a/lib/dns/gssapictx.c
++++ b/lib/dns/gssapictx.c
+@@ -652,6 +652,13 @@
+ 		RETERR(isc_buffer_copyregion(outtoken, &r));
+ 	}
+ 
++	/*
++	 * RETERR() above leaves ISC_R_SUCCESS in result after a successful
++	 * copy; restore the negotiation state for the caller.
++	 */
++	result = (gret == GSS_S_CONTINUE_NEEDED) ? DNS_R_CONTINUE
++						: ISC_R_SUCCESS;
++
+ out:
+ 	if (gouttoken.length != 0U) {
+ 		(void)gss_release_buffer(&minor, &gouttoken);
